@@ -5,27 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MINWON - For You</title>
 <style>
-body{margin:0;font-family:Arial;background:#ffeef5;color:#333;text-align:center}
-.lock{padding:80px 20px}
-.card{background:white;max-width:400px;margin:auto;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
-input{padding:12px;width:80%;border-radius:10px;border:1px solid #ffb6c9;margin:10px 0}
-button{background:#ff6b9d;color:white;border:none;padding:12px 25px;border-radius:20px;font-weight:bold}
-.hidden{display:none}
-.story{max-width:600px;margin:auto;padding:20px;text-align:left;background:white;border-radius:20px;margin-top:20px}
-h1{color:#ff4d8d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#ffe4ef;color:#4a1a2e}
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:white;padding:28px;border-radius:24px;text-align:center;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(255,105,180,.3)}
+.card h1{font-size:42px;margin:0;color:#ff4d8d}
+input{width:100%;padding:14px;border-radius:14px;border:2px solid #ffc2d9;outline:none;font-size:16px;text-align:center;margin:14px 0 10px}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:#ff4d8d;color:white;font-size:17px;font-weight:bold}
+#err{color:red;font-size:13px;min-height:18px}
+.main{display:none;padding:20px;max-width:650px;margin:auto}
+.main h2{color:#ff4d8d;text-align:center;font-size:30px}
+.box{background:white;padding:20px;border-radius:20px;margin-bottom:16px;line-height:1.7}
+.tag{display:inline-block;background:#ff4d8d;color:white;padding:4px 12px;border-radius:20px;font-size:12px}
 </style>
 </head>
 <body>
-<div id="lock" class="lock">
-<div class="card">
-<h1>MINWON</h1>
-<p>AU spesial buat kamu<br>Masukin passwordnya dulu ya</p>
-<input type="password" id="pw" placeholder="password...">
-<br><button onclick="check()">BUKA</button>
-<p id="err" style="color:red"></p>
-<p style="font-size:12px;color:#999">hint: minwon</p>
-</div>
-</div>
-<div id="main" class="hidden">
-<h1>MINWON AU</h1>
-<p>a story by me,
+  <div id="gate" class="lock"><div class="card"><div style="font-size:50px">💗</div><h1>MINWON</h1><p>For You - Masukkan password</p><input id="pw" type="password" placeholder="password..."><div id="err"></div><button onclick="buka()">BUKA 💗</button><p style="font-size:12px">clue: min***n</p></div></div>
+<div id="isi" class="main"><h2>MINWON 💗 For You</h2>
+<div class="box"><span class="tag">NARA</span><h3>Si Paling Ceria</h3><p>Nara itu ceria banget, selalu bikin suasana rame. Kalo Nara ketawa, semua ikutan ketawa.</p></div>
+<div class="box"><span class="tag">ARKA</span><h3>Si Paling Protektif</h3><p>Arka keliatannya cool dan cuek, tapi aslinya paling perhatian. Diam-diam jagain Nara dan Elio.</p></div>
+<div class="box"><span class="tag">ELIO</span><h3>Si Paling Lembut</h3><p>Elio lembut banget, suaranya pelan, hatinya halus. Dia yang selalu ngertiin Nara dan Arka.</p></div>
+<div class="box"><h3>💗 Cerita Kita</h3><p>Mereka bertiga itu MINWON banget. Berantem bentar, baikan lagi. Saling ledek, saling sayang. Kalo udah bareng, dunia jadi pink semua.</p><p><b>Untuk kamu yang baca ini: kamu disayang banget! 💗</b></p></div></div>
+<script>
+function buka(){var v=document.getElementById('pw').value.trim().toLowerCase();if(v==='minwon'){document.getElementById('gate').style.display='none';document.getElementById('isi').style.display='block';window.scrollTo(0,0);}else{document.getElementById('err').innerText='Password salah, coba lagi ya 💗';}}
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter'){buka();}});
+</script>
+</body>
+</html>
